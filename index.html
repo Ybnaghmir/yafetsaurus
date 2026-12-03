@@ -1,0 +1,1095 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>YAFETSAURUS — Bio Links</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* Tipografi utama dan display */
+    body {
+      font-family: 'Inter', sans-serif;
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at 50% 100%, rgba(255, 224, 130, 0.78) 0%, rgba(255, 138, 128, 0.45) 28%, transparent 58%),
+        linear-gradient(180deg, #5e35b1 0%, #8e24aa 24%, #d81b60 48%, #ff7043 74%, #ffd54f 100%);
+    }
+
+    .font-display {
+      font-family: 'Space Grotesk', sans-serif;
+    }
+
+    /* Efek kotak neon berbingkai di bagian atas */
+    .neon-emblem-box {
+      background: rgba(58, 24, 96, 0.52);
+      border: 2px solid rgba(255, 255, 255, 0.9);
+      box-shadow:
+        0 0 16px rgba(255, 255, 255, 0.55),
+        0 0 32px rgba(244, 114, 182, 0.45),
+        inset 0 0 14px rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(10px);
+    }
+
+    /* Banner pill neon YAFETSAURUS */
+    .neon-pill-banner {
+      background: rgba(74, 28, 112, 0.55);
+      border: 2px solid rgba(255, 255, 255, 0.92);
+      box-shadow:
+        0 0 16px rgba(255, 255, 255, 0.55),
+        0 0 30px rgba(244, 114, 182, 0.45),
+        inset 0 0 12px rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(10px);
+    }
+
+    /* Kartu link kaca transparan gelap */
+    .glass-link-card {
+      background: rgba(18, 14, 34, 0.66);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 8px 24px rgba(20, 8, 36, 0.28);
+      backdrop-filter: blur(12px);
+      transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease, background-color 0.18s ease;
+    }
+
+    .glass-link-card:hover {
+      transform: translateY(-2px);
+      background: rgba(24, 18, 44, 0.78);
+      border-color: var(--card-accent, rgba(255, 255, 255, 0.55));
+      box-shadow: 0 10px 26px var(--card-glow, rgba(255, 255, 255, 0.2));
+    }
+
+    /* Tombol kontrol kaca kecil */
+    .glass-control-pill {
+      background: rgba(20, 14, 38, 0.52);
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      backdrop-filter: blur(10px);
+      transition: background-color 0.16s ease, transform 0.16s ease;
+    }
+
+    .glass-control-pill:hover {
+      background: rgba(34, 22, 62, 0.75);
+      transform: translateY(-1px);
+    }
+
+    /* Backdrop & kartu modal */
+    .custom-modal-backdrop {
+      background: rgba(10, 7, 20, 0.74);
+      backdrop-filter: blur(8px);
+    }
+
+    .custom-modal-card {
+      background: linear-gradient(160deg, rgba(35, 18, 62, 0.96), rgba(18, 13, 34, 0.98));
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+  </style>
+</head>
+<body class="text-white relative selection:bg-pink-500 selection:text-white">
+  <!-- Dekorasi siluet pohon palem senja di latar belakang -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <svg class="w-full h-full opacity-35" viewBox="0 0 1200 1800" preserveAspectRatio="xMidYMax slice">
+      <defs>
+        <linearGradient id="palmGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+          <stop offset="0%" stop-color="#4a148c" />
+          <stop offset="100%" stop-color="#880e4f" />
+        </linearGradient>
+      </defs>
+      <!-- Pohon palem kiri bawah -->
+      <path d="M95 1800 Q125 1350 165 980" stroke="url(#palmGrad)" stroke-width="26" fill="none" stroke-linecap="round" />
+      <g fill="url(#palmGrad)">
+        <path d="M165 980 Q65 910 -20 965 Q65 945 165 980 Z" />
+        <path d="M165 980 Q85 845 5 855 Q85 880 165 980 Z" />
+        <path d="M165 980 Q160 800 115 760 Q155 830 165 980 Z" />
+        <path d="M165 980 Q245 830 325 845 Q235 875 165 980 Z" />
+        <path d="M165 980 Q275 915 360 960 Q260 945 165 980 Z" />
+      </g>
+      <!-- Pohon palem kanan bawah -->
+      <path d="M1085 1800 Q1050 1420 1015 1110" stroke="url(#palmGrad)" stroke-width="22" fill="none" stroke-linecap="round" />
+      <g fill="url(#palmGrad)">
+        <path d="M1015 1110 Q920 1045 835 1090 Q925 1075 1015 1110 Z" />
+        <path d="M1015 1110 Q955 985 880 990 Q955 1015 1015 1110 Z" />
+        <path d="M1015 1110 Q1030 950 990 905 Q1025 975 1015 1110 Z" />
+        <path d="M1015 1110 Q1105 990 1180 1010 Q1095 1025 1015 1110 Z" />
+        <path d="M1015 1110 Q1125 1060 1205 1105 Q1110 1085 1015 1110 Z" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- Kontainer Utama -->
+  <main class="w-full max-w-md mx-auto px-4 pt-6 pb-8 sm:pt-8 relative z-10 flex flex-col items-center">
+    <!-- Bagian Header: Foto Profil / Emblem + Banner Nama -->
+    <header class="w-full flex flex-col items-center text-center mb-4">
+      <div class="relative mb-3 group">
+        <div
+          id="emblem-box"
+          onclick="handleEmblemClick()"
+          class="neon-emblem-box w-20 h-20 sm:w-24 sm:h-24 rounded-2xl flex items-center justify-center overflow-hidden relative focus:outline-none"
+        >
+          <!-- Logo cadangan Y★ -->
+          <div id="default-emblem" class="hidden flex-col items-center justify-center leading-none pointer-events-none">
+            <span class="font-display font-bold italic text-3xl sm:text-4xl text-white drop-shadow-[0_0_10px_rgba(255,255,255,0.85)]">
+              Y<span class="text-xl sm:text-2xl align-sub not-italic ml-0.5">&#9733;</span>
+            </span>
+          </div>
+
+          <!-- Foto profil utama -->
+          <img
+            id="avatar-img"
+            src="avatar.png"
+            alt="Foto profil Yafetsaurus"
+            class="w-full h-full object-cover pointer-events-none transition-transform duration-150"
+            style="object-position: 50% 20%; transform: scale(1);"
+            onerror="handleAvatarLoadError()"
+          />
+
+          <!-- Overlay saat hover (khusus mode admin) -->
+          <span id="emblem-hover-label" class="admin-only hidden absolute inset-0 bg-black/45 opacity-0 group-hover:opacity-100 transition-opacity flex-col items-center justify-center text-[11px] font-semibold text-white pointer-events-none">
+            Ubah Foto
+          </span>
+        </div>
+
+        <!-- Tombol kecil ikon kamera (khusus mode admin) -->
+        <button
+          type="button"
+          onclick="openAvatarModal()"
+          title="Atur foto profil"
+          aria-label="Atur foto profil"
+          class="admin-only hidden absolute -bottom-1.5 -right-1.5 w-7 h-7 rounded-full bg-[#16142c] hover:bg-pink-500 text-white border border-white/70 shadow-lg items-center justify-center cursor-pointer transition-colors"
+        >
+          <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z" />
+            <circle cx="12" cy="13" r="4" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Banner Pill YAFETSAURUS -->
+      <div class="neon-pill-banner rounded-full px-5 py-2 sm:px-6 sm:py-2.5 inline-flex items-center justify-center gap-2.5 max-w-full">
+        <span class="w-6 h-5 rounded-[6px] bg-white text-[#8e24aa] flex items-center justify-center shrink-0">
+          <svg class="w-3 h-3 translate-x-[0.5px]" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M8 5.5v13l11-6.5-11-6.5z" />
+          </svg>
+        </span>
+        <h1 class="font-display font-bold italic uppercase tracking-[0.08em] text-base sm:text-lg text-white truncate">
+          YAFETSAURUS
+        </h1>
+      </div>
+
+      <p class="mt-2 font-mono text-xs text-white/90 tracking-wider">
+        @yafetsaurus &bull; Wasup Fellas
+      </p>
+
+      <!-- Tombol cepat khusus pemilik (tersembunyi dari pengunjung biasa) -->
+      <div id="admin-toolbar" class="admin-only hidden mt-2.5 flex-wrap items-center justify-center gap-1.5">
+        <button
+          type="button"
+          onclick="openAvatarModal()"
+          class="glass-control-pill cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium text-white"
+        >
+          <span>Atur Foto</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="toggleAvatarMode()"
+          class="glass-control-pill cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium text-white"
+        >
+          <span id="toggle-avatar-label">Logo Y&#9733;</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="openLinkEditorModal()"
+          class="glass-control-pill cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium text-white"
+        >
+          <span>Edit Link</span>
+        </button>
+
+        <button
+          type="button"
+          onclick="exitAdminMode()"
+          class="glass-control-pill cursor-pointer inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-medium text-amber-200"
+        >
+          <span>Selesai Edit</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Daftar Kartu Link -->
+    <section
+      id="links-list"
+      aria-label="Daftar link sosial Yafetsaurus"
+      class="w-full flex flex-col gap-2.5"
+    ></section>
+
+    <!-- Kartu Salin Link Halaman -->
+    <div class="w-full mt-3 glass-link-card rounded-2xl px-4 py-2.5 flex items-center justify-between gap-3">
+      <div class="min-w-0">
+        <p class="text-xs font-semibold text-white">Bio Hub Link</p>
+        <p id="share-url-preview" class="font-mono text-[11px] text-white/70 truncate">
+          https://yafetsaurus.bio/go
+        </p>
+      </div>
+      <button
+        type="button"
+        onclick="copyCurrentLink()"
+        class="shrink-0 px-3.5 py-1.5 rounded-xl text-xs font-semibold bg-white/15 hover:bg-white/25 text-white border border-white/25 cursor-pointer transition"
+      >
+        Copy Link
+      </button>
+    </div>
+  </main>
+
+  <!-- Modal Atur Link Pendek -->
+  <div
+    id="short-link-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="short-link-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 custom-modal-backdrop"
+    onclick="handleShortLinkBackdropClick(event)"
+  >
+    <div class="custom-modal-card w-full max-w-sm rounded-3xl p-5 text-white">
+      <div class="flex items-center justify-between mb-3">
+        <h2 id="short-link-title" class="font-display font-bold text-base">Atur Link Pendek</h2>
+        <button
+          type="button"
+          onclick="closeShortLinkModal()"
+          class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <div>
+          <label for="short-display-input" class="block text-white/80 mb-1">Teks Link Pendek (untuk bio / dibagikan)</label>
+          <input
+            id="short-display-input"
+            type="text"
+            placeholder="yafetsaurus.bio/go"
+            class="w-full px-3 py-2 rounded-xl bg-black/35 border border-white/20 text-xs text-white placeholder-white/40"
+          />
+          <p class="text-[10px] text-white/55 mt-1">
+            Catatan: mengubah teks di halaman web hanya mengubah tampilan/salinan; untuk URL pendek sungguhan yang bisa diklik orang lain, pakai domain/URL pendek atau redirect GitHub Pages.
+          </p>
+        </div>
+
+        <div>
+          <label for="full-target-input" class="block text-white/80 mb-1">URL Tujuan Asli</label>
+          <input
+            id="full-target-input"
+            type="url"
+            placeholder="https://ybnaghmir.github.io/yafetsaurus-bio/"
+            class="w-full px-3 py-2 rounded-xl bg-black/35 border border-white/20 text-xs text-white placeholder-white/40"
+          />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button
+            type="button"
+            onclick="resetShortLinkSettings()"
+            class="py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium cursor-pointer"
+          >
+            Reset
+          </button>
+          <button
+            type="button"
+            onclick="saveShortLinkSettings()"
+            class="py-2 rounded-xl bg-white text-slate-950 hover:bg-amber-100 font-bold cursor-pointer"
+          >
+            Simpan
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Pengaturan Foto Profil -->
+  <div
+    id="avatar-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="avatar-modal-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 custom-modal-backdrop"
+    onclick="handleAvatarBackdropClick(event)"
+  >
+    <div class="custom-modal-card w-full max-w-sm rounded-3xl p-5 text-white">
+      <div class="flex items-center justify-between mb-3">
+        <h2 id="avatar-modal-title" class="font-display font-bold text-base">Atur Foto Profil</h2>
+        <button
+          type="button"
+          onclick="closeAvatarModal()"
+          class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer"
+        >
+          &times;
+        </button>
+      </div>
+
+      <!-- Pratinjau bingkai -->
+      <div class="flex justify-center mb-4">
+        <div class="neon-emblem-box w-24 h-24 rounded-2xl overflow-hidden flex items-center justify-center relative">
+          <div id="modal-default-emblem" class="hidden flex-col items-center justify-center leading-none">
+            <span class="font-display font-bold italic text-4xl text-white">
+              Y<span class="text-2xl align-sub not-italic ml-0.5">&#9733;</span>
+            </span>
+          </div>
+          <img
+            id="modal-avatar-preview"
+            src="avatar.png"
+            alt="Pratinjau foto profil"
+            class="w-full h-full object-cover transition-transform duration-100"
+            style="object-position: 50% 20%; transform: scale(1);"
+            onerror="handleModalPreviewError()"
+          />
+        </div>
+      </div>
+
+      <div class="space-y-3 text-xs">
+        <label class="block w-full py-2 px-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-center font-semibold cursor-pointer transition">
+          Pilih Foto dari HP / PC
+          <input id="avatar-file-input" type="file" accept="image/*" class="hidden" onchange="handleAvatarFileChange(event)" />
+        </label>
+
+        <div>
+          <div class="flex justify-between text-white/80 mb-1">
+            <span>Zoom</span>
+            <span id="zoom-val-label">1.00x</span>
+          </div>
+          <input id="avatar-zoom" type="range" min="1" max="2.2" step="0.05" value="1" oninput="syncAvatarPreviewFromControls()" class="w-full accent-pink-400 cursor-pointer" />
+        </div>
+
+        <div>
+          <div class="flex justify-between text-white/80 mb-1">
+            <span>Posisi Horizontal (Kiri / Kanan)</span>
+            <span id="pos-x-label">50%</span>
+          </div>
+          <input id="avatar-pos-x" type="range" min="0" max="100" step="1" value="50" oninput="syncAvatarPreviewFromControls()" class="w-full accent-pink-400 cursor-pointer" />
+        </div>
+
+        <div>
+          <div class="flex justify-between text-white/80 mb-1">
+            <span>Posisi Vertikal (Atas / Bawah)</span>
+            <span id="pos-y-label">20%</span>
+          </div>
+          <input id="avatar-pos-y" type="range" min="0" max="100" step="1" value="20" oninput="syncAvatarPreviewFromControls()" class="w-full accent-pink-400 cursor-pointer" />
+        </div>
+
+        <div class="grid grid-cols-2 gap-2 pt-2">
+          <button
+            type="button"
+            onclick="resetAvatarControls()"
+            class="py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white font-medium cursor-pointer"
+          >
+            Reset
+          </button>
+          <button
+            type="button"
+            onclick="saveAvatarSettings()"
+            class="py-2 rounded-xl bg-white text-slate-950 hover:bg-amber-100 font-bold cursor-pointer"
+          >
+            Simpan
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Kelola Link -->
+  <div
+    id="link-editor-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="link-editor-title"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 custom-modal-backdrop"
+    onclick="handleLinkBackdropClick(event)"
+  >
+    <div class="custom-modal-card w-full max-w-md rounded-3xl p-5 text-white max-h-[88vh] flex flex-col">
+      <div class="flex items-center justify-between mb-3 shrink-0">
+        <h2 id="link-editor-title" class="font-display font-bold text-base">Kelola Daftar Link</h2>
+        <button
+          type="button"
+          onclick="closeLinkEditorModal()"
+          class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer"
+        >
+          &times;
+        </button>
+      </div>
+
+      <div id="link-editor-list" class="space-y-2 overflow-y-auto pr-1 flex-1 mb-3"></div>
+
+      <div class="bg-white/5 border border-white/15 rounded-2xl p-3 mb-3 shrink-0 space-y-2">
+        <p class="text-[11px] font-semibold text-amber-200">+ Tambah Link Baru</p>
+        <div class="grid grid-cols-2 gap-2">
+          <input id="new-link-title" type="text" placeholder="Nama (misal: Discord)" class="px-3 py-1.5 rounded-xl bg-black/35 border border-white/20 text-xs text-white placeholder-white/40" />
+          <input id="new-link-subtitle" type="text" placeholder="Subjudul (@handle)" class="px-3 py-1.5 rounded-xl bg-black/35 border border-white/20 text-xs text-white placeholder-white/40" />
+        </div>
+        <div class="flex gap-2">
+          <input id="new-link-url" type="url" placeholder="https://..." class="flex-1 min-w-0 px-3 py-1.5 rounded-xl bg-black/35 border border-white/20 text-xs text-white placeholder-white/40" />
+          <button type="button" onclick="addNewCreatorLink()" class="px-3.5 py-1.5 rounded-xl bg-pink-500 hover:bg-pink-400 text-white text-xs font-semibold cursor-pointer">
+            Tambah
+          </button>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-2 shrink-0">
+        <button type="button" onclick="resetCreatorLinks()" class="py-2 rounded-xl bg-white/10 hover:bg-white/20 text-xs font-medium cursor-pointer">
+          Reset Default
+        </button>
+        <button type="button" onclick="saveAndCloseLinkEditor()" class="py-2 rounded-xl bg-white text-slate-950 hover:bg-amber-100 text-xs font-bold cursor-pointer">
+          Simpan Link
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const LINKS_KEY = 'yafetsaurus_links_clean_v1';
+      const AVATAR_KEY = 'yafetsaurus_avatar_clean_v1';
+      const SHORT_LINK_KEY = 'yafetsaurus_short_link_clean_v1';
+      const ADMIN_SESSION_KEY = 'yafetsaurus_admin_mode_v1';
+      const ADMIN_SECRET = 'yafet';
+      let isAdminMode = false;
+      const ICONS = {
+        instagram: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>`,
+        kick: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M4 3h5v6.5L14.5 3H20l-6.8 8.2L20.5 21h-5.7L9 13.5V21H4V3z"/></svg>`,
+        twitch: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M4.265 3L3 6.236v13.223h4.502V21l2.531.85 2.392-2.391h3.658l4.923-4.924V3H4.265zm15.052 10.691l-2.813 2.814h-4.502l-2.391 2.391v-2.391H5.813V4.688h13.504v9.003zm-2.812-5.767v4.923h-1.688V7.924h1.688zm-4.502 0v4.923h-1.688V7.924h1.688z"/></svg>`,
+        youtube: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M23.498 6.186a3.016 3.016 0 0 0-2.122-2.136C19.505 3.545 12 3.545 12 3.545s-7.505 0-9.377.505A3.017 3.017 0 0 0 .502 6.186C0 8.07 0 12 0 12s0 3.93.502 5.814a3.016 3.016 0 0 0 2.122 2.136c1.871.505 9.376.505 9.376.505s7.505 0 9.377-.505a3.015 3.015 0 0 0 2.122-2.136C24 15.93 24 12 24 12s0-3.93-.502-5.814zM9.545 15.568V8.432L15.818 12l-6.273 3.568z"/></svg>`,
+        tiktok: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/></svg>`,
+        twitter: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>`,
+        spotify: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"/></svg>`,
+        link: `<svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>`,
+      };
+
+      const DEFAULT_LINKS = [
+        { id: 'instagram', title: 'Instagram', subtitle: '@yefta.rivilio', url: 'https://instagram.com/yefta.rivilio', iconKey: 'instagram', iconBg: 'rgba(236,72,153,0.22)', iconColor: '#f472b6', accent: 'rgba(244,114,182,0.85)', glow: 'rgba(244,114,182,0.35)' },
+        { id: 'kick', title: 'Kick', subtitle: 'Yafetsaurus • Live Streams', url: 'https://kick.com/yafetsaurus', iconKey: 'kick', iconBg: 'rgba(83,252,24,0.18)', iconColor: '#53fc18', accent: 'rgba(83,252,24,0.85)', glow: 'rgba(83,252,24,0.3)' },
+        { id: 'twitch', title: 'Twitch', subtitle: 'Yafetsaurus • Gaming & Chill', url: 'https://twitch.tv/yafetsaurus', iconKey: 'twitch', iconBg: 'rgba(145,70,255,0.24)', iconColor: '#c084fc', accent: 'rgba(168,85,247,0.85)', glow: 'rgba(168,85,247,0.35)' },
+        { id: 'youtube', title: 'YouTube', subtitle: 'Yafetsaurus • Videos & Clips', url: 'https://youtube.com/@yafetsaurus', iconKey: 'youtube', iconBg: 'rgba(239,68,68,0.22)', iconColor: '#f87171', accent: 'rgba(248,113,113,0.85)', glow: 'rgba(248,113,113,0.35)' },
+        { id: 'tiktok', title: 'TikTok', subtitle: '@yafetsaurus • Short Highlights', url: 'https://tiktok.com/@yafetsaurus', iconKey: 'tiktok', iconBg: 'rgba(34,211,238,0.2)', iconColor: '#67e8f9', accent: 'rgba(34,211,238,0.85)', glow: 'rgba(34,211,238,0.32)' },
+        { id: 'twitter', title: 'X / Twitter', subtitle: 'Ybnaghmir • Updates & Thoughts', url: 'https://x.com/ybnaghmir', iconKey: 'twitter', iconBg: 'rgba(255,255,255,0.14)', iconColor: '#f8fafc', accent: 'rgba(248,250,252,0.78)', glow: 'rgba(255,255,255,0.25)' },
+        { id: 'spotify', title: 'Spotify', subtitle: 'Playlist / Music Vibes', url: 'https://open.spotify.com', iconKey: 'spotify', iconBg: 'rgba(29,185,84,0.22)', iconColor: '#4ade80', accent: 'rgba(74,222,128,0.85)', glow: 'rgba(74,222,128,0.32)' },
+      ];
+
+      let links = DEFAULT_LINKS.map((d) => ({ ...d }));
+      let shortLinkState = {
+        shortText: 'https://yafetsaurus.bio/go',
+        targetUrl: 'https://ybnaghmir.github.io/yafetsaurus-bio/',
+      };
+      let avatarState = {
+        src: 'avatar.png',
+        zoom: 1,
+        posX: 50,
+        posY: 20,
+        useLogo: false,
+      };
+      let draftAvatar = { ...avatarState };
+
+      function notify(msg) {
+        const old = document.getElementById('toast-box');
+        if (old) old.remove();
+        const el = document.createElement('div');
+        el.id = 'toast-box';
+        el.className = 'fixed bottom-5 left-1/2 -translate-x-1/2 z-[70] px-4 py-2 rounded-full bg-slate-950/90 text-white text-xs font-semibold border border-white/25 shadow-xl';
+        el.textContent = msg;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2000);
+      }
+
+      function copyText(text, msg) {
+        if (!text) return;
+        try {
+          if (navigator.clipboard && window.isSecureContext) {
+            navigator.clipboard.writeText(text).catch(() => {});
+          }
+          const ta = document.createElement('textarea');
+          ta.value = text;
+          ta.style.position = 'fixed';
+          ta.style.opacity = '0';
+          document.body.appendChild(ta);
+          ta.select();
+          document.execCommand('copy');
+          document.body.removeChild(ta);
+          notify(msg || 'Tersalin!');
+        } catch (_) {
+          notify(text);
+        }
+      }
+
+      window.copyCurrentLink = function () {
+        const textToCopy = (shortLinkState && shortLinkState.shortText) || window.location.href;
+        copyText(textToCopy, 'Link pendek disalin!');
+      };
+
+      function applyShortLinkUI() {
+        const previewEl = document.getElementById('share-url-preview');
+        const targetEl = document.getElementById('full-target-url-label');
+        if (previewEl) previewEl.textContent = shortLinkState.shortText || 'https://yafetsaurus.bio/go';
+        if (targetEl) targetEl.textContent = shortLinkState.targetUrl || window.location.href;
+      }
+
+      function saveShortLinkStorage() {
+        try {
+          localStorage.setItem(SHORT_LINK_KEY, JSON.stringify(shortLinkState));
+        } catch (_) {}
+      }
+
+      window.openShortLinkModal = function () {
+        const shortInput = document.getElementById('short-display-input');
+        const targetInput = document.getElementById('full-target-input');
+        if (shortInput) shortInput.value = shortLinkState.shortText || '';
+        if (targetInput) targetInput.value = shortLinkState.targetUrl || '';
+        const modal = document.getElementById('short-link-modal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+      };
+
+      window.closeShortLinkModal = function () {
+        const modal = document.getElementById('short-link-modal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      };
+
+      window.handleShortLinkBackdropClick = function (e) {
+        if (e && e.target && e.target.id === 'short-link-modal') closeShortLinkModal();
+      };
+
+      window.resetShortLinkSettings = function () {
+        shortLinkState = {
+          shortText: 'https://yafetsaurus.bio/go',
+          targetUrl: 'https://ybnaghmir.github.io/yafetsaurus-bio/',
+        };
+        saveShortLinkStorage();
+        applyShortLinkUI();
+        closeShortLinkModal();
+        notify('Link pendek direset!');
+      };
+
+      window.saveShortLinkSettings = function () {
+        const shortInput = document.getElementById('short-display-input');
+        const targetInput = document.getElementById('full-target-input');
+        const nextShort = shortInput ? shortInput.value.trim() : '';
+        let nextTarget = targetInput ? targetInput.value.trim() : '';
+        if (nextTarget && !/^https?:\/\//i.test(nextTarget)) {
+          nextTarget = 'https://' + nextTarget;
+        }
+        shortLinkState = {
+          shortText: nextShort || 'https://yafetsaurus.bio/go',
+          targetUrl: nextTarget || 'https://ybnaghmir.github.io/yafetsaurus-bio/',
+        };
+        saveShortLinkStorage();
+        applyShortLinkUI();
+        closeShortLinkModal();
+        notify('Link pendek disimpan!');
+      };
+
+      function loadData() {
+        try {
+          const rawLinks = localStorage.getItem(LINKS_KEY);
+          if (rawLinks) {
+            const parsed = JSON.parse(rawLinks);
+            if (Array.isArray(parsed) && parsed.length > 0) links = parsed;
+          }
+        } catch (_) {}
+
+        try {
+          const rawShort = localStorage.getItem(SHORT_LINK_KEY);
+          if (rawShort) {
+            const parsedShort = JSON.parse(rawShort);
+            if (parsedShort && typeof parsedShort === 'object') {
+              shortLinkState = { ...shortLinkState, ...parsedShort };
+            }
+          }
+        } catch (_) {}
+
+        try {
+          const rawAv = localStorage.getItem(AVATAR_KEY);
+          if (rawAv) {
+            const parsedAv = JSON.parse(rawAv);
+            if (parsedAv && typeof parsedAv === 'object') {
+              avatarState = { ...avatarState, ...parsedAv };
+            }
+          }
+        } catch (_) {}
+      }
+
+      function saveLinks() {
+        try {
+          localStorage.setItem(LINKS_KEY, JSON.stringify(links));
+        } catch (_) {}
+      }
+
+      function saveAvatarStorage() {
+        try {
+          localStorage.setItem(AVATAR_KEY, JSON.stringify(avatarState));
+        } catch (_) {}
+      }
+
+      function applyAvatarToMain() {
+        const img = document.getElementById('avatar-img');
+        const emblem = document.getElementById('default-emblem');
+        const label = document.getElementById('toggle-avatar-label');
+
+        if (label) {
+          label.textContent = avatarState.useLogo ? 'Pakai Foto' : 'Logo Y★';
+        }
+
+        if (avatarState.useLogo) {
+          if (img) img.classList.add('hidden');
+          if (emblem) {
+            emblem.classList.remove('hidden');
+            emblem.classList.add('flex');
+          }
+          return;
+        }
+
+        if (emblem) {
+          emblem.classList.add('hidden');
+          emblem.classList.remove('flex');
+        }
+        if (img) {
+          img.classList.remove('hidden');
+          img.style.objectPosition = `${avatarState.posX}% ${avatarState.posY}%`;
+          img.style.transform = `scale(${avatarState.zoom})`;
+          if (avatarState.src && img.getAttribute('src') !== avatarState.src) {
+            img.setAttribute('src', avatarState.src);
+          }
+        }
+      }
+
+      window.handleAvatarLoadError = function () {
+        const img = document.getElementById('avatar-img');
+        const emblem = document.getElementById('default-emblem');
+        if (img) img.classList.add('hidden');
+        if (emblem) {
+          emblem.classList.remove('hidden');
+          emblem.classList.add('flex');
+        }
+      };
+
+      window.handleModalPreviewError = function () {
+        const img = document.getElementById('modal-avatar-preview');
+        const emblem = document.getElementById('modal-default-emblem');
+        if (img) img.classList.add('hidden');
+        if (emblem) {
+          emblem.classList.remove('hidden');
+          emblem.classList.add('flex');
+        }
+      };
+
+      window.toggleAvatarMode = function () {
+        avatarState.useLogo = !avatarState.useLogo;
+        saveAvatarStorage();
+        applyAvatarToMain();
+      };
+
+      function syncModalControlsFromDraft() {
+        const z = document.getElementById('avatar-zoom');
+        const x = document.getElementById('avatar-pos-x');
+        const y = document.getElementById('avatar-pos-y');
+        const zl = document.getElementById('zoom-val-label');
+        const xl = document.getElementById('pos-x-label');
+        const yl = document.getElementById('pos-y-label');
+        const img = document.getElementById('modal-avatar-preview');
+        const emblem = document.getElementById('modal-default-emblem');
+
+        if (z) z.value = String(draftAvatar.zoom);
+        if (x) x.value = String(draftAvatar.posX);
+        if (y) y.value = String(draftAvatar.posY);
+        if (zl) zl.textContent = `${Number(draftAvatar.zoom).toFixed(2)}x`;
+        if (xl) xl.textContent = `${draftAvatar.posX}%`;
+        if (yl) yl.textContent = `${draftAvatar.posY}%`;
+
+        if (img) {
+          img.classList.remove('hidden');
+          img.style.objectPosition = `${draftAvatar.posX}% ${draftAvatar.posY}%`;
+          img.style.transform = `scale(${draftAvatar.zoom})`;
+          if (draftAvatar.src) img.setAttribute('src', draftAvatar.src);
+        }
+        if (emblem) {
+          emblem.classList.add('hidden');
+          emblem.classList.remove('flex');
+        }
+      }
+
+      window.syncAvatarPreviewFromControls = function () {
+        const z = document.getElementById('avatar-zoom');
+        const x = document.getElementById('avatar-pos-x');
+        const y = document.getElementById('avatar-pos-y');
+        draftAvatar.zoom = z ? parseFloat(z.value) || 1 : 1;
+        draftAvatar.posX = x ? parseInt(x.value, 10) || 50 : 50;
+        draftAvatar.posY = y ? parseInt(y.value, 10) || 20 : 20;
+        syncModalControlsFromDraft();
+      };
+
+      window.handleAvatarFileChange = function (e) {
+        const file = e && e.target && e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = function (ev) {
+          if (ev && ev.target && ev.target.result) {
+            draftAvatar.src = String(ev.target.result);
+            draftAvatar.useLogo = false;
+            syncModalControlsFromDraft();
+          }
+        };
+        reader.readAsDataURL(file);
+      };
+
+      window.resetAvatarControls = function () {
+        draftAvatar = {
+          src: 'avatar.png',
+          zoom: 1,
+          posX: 50,
+          posY: 20,
+          useLogo: false,
+        };
+        syncModalControlsFromDraft();
+      };
+
+      window.saveAvatarSettings = function () {
+        avatarState = { ...draftAvatar, useLogo: false };
+        saveAvatarStorage();
+        applyAvatarToMain();
+        closeAvatarModal();
+        notify('Foto profil disimpan!');
+      };
+
+      window.openAvatarModal = function () {
+        if (!isAdminMode) return;
+        draftAvatar = { ...avatarState };
+        syncModalControlsFromDraft();
+        const modal = document.getElementById('avatar-modal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+      };
+
+      window.handleEmblemClick = function () {
+        if (isAdminMode) {
+          window.openAvatarModal();
+        }
+      };
+
+      function detectAdminMode() {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const editParam = (params.get('edit') || '').toLowerCase();
+          if (editParam === ADMIN_SECRET) {
+            isAdminMode = true;
+            sessionStorage.setItem(ADMIN_SESSION_KEY, '1');
+            return;
+          }
+          if (editParam === '0' || editParam === 'off') {
+            isAdminMode = false;
+            sessionStorage.removeItem(ADMIN_SESSION_KEY);
+            return;
+          }
+          isAdminMode = sessionStorage.getItem(ADMIN_SESSION_KEY) === '1';
+        } catch (_) {
+          isAdminMode = false;
+        }
+      }
+
+      function applyAdminUI() {
+        const adminEls = document.querySelectorAll('.admin-only');
+        const emblemBox = document.getElementById('emblem-box');
+        adminEls.forEach((el) => {
+          if (isAdminMode) {
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+          } else {
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+          }
+        });
+        if (emblemBox) {
+          if (isAdminMode) {
+            emblemBox.classList.add('cursor-pointer');
+            emblemBox.setAttribute('title', 'Klik untuk ubah foto profil');
+          } else {
+            emblemBox.classList.remove('cursor-pointer');
+            emblemBox.removeAttribute('title');
+          }
+        }
+      }
+
+      window.exitAdminMode = function () {
+        isAdminMode = false;
+        try {
+          sessionStorage.removeItem(ADMIN_SESSION_KEY);
+          const cleanUrl = window.location.origin + window.location.pathname;
+          window.history.replaceState({}, '', cleanUrl);
+        } catch (_) {}
+        applyAdminUI();
+        notify('Mode pengunjung aktif');
+      };
+
+      window.closeAvatarModal = function () {
+        const modal = document.getElementById('avatar-modal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      };
+
+      window.handleAvatarBackdropClick = function (e) {
+        if (e && e.target && e.target.id === 'avatar-modal') closeAvatarModal();
+      };
+
+      function renderLinks() {
+        const list = document.getElementById('links-list');
+        if (!list) return;
+        list.innerHTML = '';
+
+        links.forEach((item) => {
+          const card = document.createElement('div');
+          card.className = 'glass-link-card rounded-2xl px-3.5 py-2.5 flex items-center justify-between gap-3 group';
+          card.style.setProperty('--card-accent', item.accent || 'rgba(255,255,255,0.65)');
+          card.style.setProperty('--card-glow', item.glow || 'rgba(255,255,255,0.25)');
+
+          const a = document.createElement('a');
+          a.href = item.url;
+          a.target = '_blank';
+          a.rel = 'noopener noreferrer';
+          a.className = 'flex items-center gap-3 flex-1 min-w-0';
+
+          const icon = document.createElement('div');
+          icon.className = 'w-10 h-10 rounded-xl flex items-center justify-center shrink-0 transition-transform group-hover:scale-105';
+          icon.style.backgroundColor = item.iconBg || 'rgba(255,255,255,0.14)';
+          icon.style.color = item.iconColor || '#ffffff';
+          icon.innerHTML = ICONS[item.iconKey] || ICONS.link;
+
+          const text = document.createElement('div');
+          text.className = 'min-w-0 flex-1';
+
+          const title = document.createElement('div');
+          title.className = 'font-display font-bold text-sm text-white truncate';
+          title.textContent = item.title;
+
+          const sub = document.createElement('div');
+          sub.className = 'text-[11px] text-white/70 truncate';
+          sub.textContent = item.subtitle || '';
+
+          text.appendChild(title);
+          text.appendChild(sub);
+
+          const chevron = document.createElement('span');
+          chevron.className = 'text-white/55 group-hover:text-white shrink-0';
+          chevron.innerHTML = `<svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`;
+
+          a.appendChild(icon);
+          a.appendChild(text);
+          a.appendChild(chevron);
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.title = `Salin link ${item.title}`;
+          btn.className = 'w-8 h-8 rounded-xl flex items-center justify-center shrink-0 bg-white/10 hover:bg-white/20 text-white/80 hover:text-white border border-white/15 cursor-pointer';
+          btn.innerHTML = `<svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>`;
+          btn.addEventListener('click', (ev) => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            copyText(item.url, `Link ${item.title} disalin!`);
+          });
+
+          card.appendChild(a);
+          card.appendChild(btn);
+          list.appendChild(card);
+        });
+      }
+
+      function renderEditorRows() {
+        const box = document.getElementById('link-editor-list');
+        if (!box) return;
+        box.innerHTML = '';
+
+        links.forEach((item, idx) => {
+          const wrap = document.createElement('div');
+          wrap.className = 'bg-white/5 border border-white/15 rounded-2xl p-2.5 space-y-1.5';
+
+          const top = document.createElement('div');
+          top.className = 'flex items-center justify-between';
+
+          const tag = document.createElement('span');
+          tag.className = 'text-[10px] font-mono text-amber-200';
+          tag.textContent = `#${idx + 1} • ${item.title}`;
+
+          const actions = document.createElement('div');
+          actions.className = 'flex gap-1';
+
+          const up = document.createElement('button');
+          up.type = 'button';
+          up.textContent = '↑';
+          up.className = 'px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[11px] cursor-pointer';
+          up.onclick = () => {
+            if (idx > 0) {
+              [links[idx - 1], links[idx]] = [links[idx], links[idx - 1]];
+              saveLinks();
+              renderLinks();
+              renderEditorRows();
+            }
+          };
+
+          const down = document.createElement('button');
+          down.type = 'button';
+          down.textContent = '↓';
+          down.className = 'px-2 py-0.5 rounded bg-white/10 hover:bg-white/20 text-[11px] cursor-pointer';
+          down.onclick = () => {
+            if (idx < links.length - 1) {
+              [links[idx + 1], links[idx]] = [links[idx], links[idx + 1]];
+              saveLinks();
+              renderLinks();
+              renderEditorRows();
+            }
+          };
+
+          const del = document.createElement('button');
+          del.type = 'button';
+          del.textContent = 'Hapus';
+          del.className = 'px-2 py-0.5 rounded bg-rose-500/20 hover:bg-rose-500/40 text-rose-200 text-[11px] cursor-pointer';
+          del.onclick = () => {
+            if (links.length > 1) {
+              links.splice(idx, 1);
+              saveLinks();
+              renderLinks();
+              renderEditorRows();
+            }
+          };
+
+          actions.appendChild(up);
+          actions.appendChild(down);
+          actions.appendChild(del);
+          top.appendChild(tag);
+          top.appendChild(actions);
+
+          const inTitle = document.createElement('input');
+          inTitle.type = 'text';
+          inTitle.value = item.title;
+          inTitle.className = 'w-full px-2.5 py-1 rounded-lg bg-black/30 border border-white/15 text-xs text-white';
+          inTitle.onchange = (e) => {
+            links[idx].title = e.target.value.trim() || 'Link';
+          };
+
+          const inSub = document.createElement('input');
+          inSub.type = 'text';
+          inSub.value = item.subtitle;
+          inSub.className = 'w-full px-2.5 py-1 rounded-lg bg-black/30 border border-white/15 text-xs text-white';
+          inSub.onchange = (e) => {
+            links[idx].subtitle = e.target.value.trim();
+          };
+
+          const inUrl = document.createElement('input');
+          inUrl.type = 'url';
+          inUrl.value = item.url;
+          inUrl.className = 'w-full px-2.5 py-1 rounded-lg bg-black/30 border border-white/15 text-xs text-white';
+          inUrl.onchange = (e) => {
+            const v = e.target.value.trim();
+            if (v) links[idx].url = v;
+          };
+
+          wrap.appendChild(top);
+          wrap.appendChild(inTitle);
+          wrap.appendChild(inSub);
+          wrap.appendChild(inUrl);
+          box.appendChild(wrap);
+        });
+      }
+
+      window.openLinkEditorModal = function () {
+        if (!isAdminMode) return;
+        renderEditorRows();
+        const modal = document.getElementById('link-editor-modal');
+        if (modal) {
+          modal.classList.remove('hidden');
+          modal.classList.add('flex');
+        }
+      };
+
+      window.closeLinkEditorModal = function () {
+        const modal = document.getElementById('link-editor-modal');
+        if (modal) {
+          modal.classList.add('hidden');
+          modal.classList.remove('flex');
+        }
+      };
+
+      window.handleLinkBackdropClick = function (e) {
+        if (e && e.target && e.target.id === 'link-editor-modal') closeLinkEditorModal();
+      };
+
+      window.addNewCreatorLink = function () {
+        const tEl = document.getElementById('new-link-title');
+        const sEl = document.getElementById('new-link-subtitle');
+        const uEl = document.getElementById('new-link-url');
+        if (!tEl || !uEl) return;
+
+        const title = tEl.value.trim();
+        const subtitle = sEl ? sEl.value.trim() : '';
+        let url = uEl.value.trim();
+        if (!title || !url) return;
+        if (!/^https?:\/\//i.test(url)) url = 'https://' + url;
+
+        links.push({
+          id: 'link-' + Date.now(),
+          title,
+          subtitle: subtitle || 'Official Link',
+          url,
+          iconKey: 'link',
+          iconBg: 'rgba(255,255,255,0.16)',
+          iconColor: '#ffffff',
+          accent: 'rgba(251,191,36,0.85)',
+          glow: 'rgba(251,191,36,0.3)',
+        });
+
+        tEl.value = '';
+        if (sEl) sEl.value = '';
+        uEl.value = '';
+        saveLinks();
+        renderLinks();
+        renderEditorRows();
+      };
+
+      window.resetCreatorLinks = function () {
+        links = DEFAULT_LINKS.map((d) => ({ ...d }));
+        saveLinks();
+        renderLinks();
+        renderEditorRows();
+      };
+
+      window.saveAndCloseLinkEditor = function () {
+        saveLinks();
+        renderLinks();
+        closeLinkEditorModal();
+        notify('Daftar link disimpan!');
+      };
+
+      function start() {
+        detectAdminMode();
+        applyAdminUI();
+        loadData();
+        applyShortLinkUI();
+        applyAvatarToMain();
+        renderLinks();
+      }
+
+      if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', start);
+      } else {
+        start();
+      }
+    })();
+  </script>
+</body>
+</html>
