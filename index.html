@@ -7,7 +7,7 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=Unbounded:wght@800&display=swap" rel="stylesheet" />
   <style>
     /* Tipografi utama dan display */
     body {
@@ -84,6 +84,20 @@
       background: linear-gradient(160deg, rgba(35, 18, 62, 0.96), rgba(18, 13, 34, 0.98));
       border: 1px solid rgba(255, 255, 255, 0.22);
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    /* Tipografi khusus nama & tagline */
+    .nama {
+      font-family: 'Unbounded', sans-serif;
+      font-weight: 800;
+      font-style: normal;
+    }
+
+    .tagline {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 500;
+      font-style: normal;
+      text-shadow: 0 1px 6px #000;
     }
   </style>
 </head>
@@ -168,13 +182,13 @@
 
       <!-- Banner Pill YAFETSAURUS -->
       <div class="neon-pill-banner rounded-full px-5 py-2 sm:px-6 sm:py-2.5 inline-flex items-center justify-center gap-2.5 max-w-full">
-        <h1 class="font-display font-bold italic uppercase tracking-[0.08em] text-base sm:text-lg text-white truncate">
+        <h1 class="nama uppercase tracking-[0.08em] text-base sm:text-lg text-white truncate">
           YAFETSAURUS
         </h1>
       </div>
 
-      <p class="mt-2 font-mono text-xs text-white/90 tracking-wider">
-        &bull; Wasup Fellas, Hit the link below &bull;
+      <p class="mt-2 tagline text-xs text-white/90 tracking-wider lowercase">
+        &bull; wasup fellas, hit the link below &bull;
       </p>
 
       <!-- Tombol cepat khusus pemilik (tersembunyi dari pengunjung biasa) -->
